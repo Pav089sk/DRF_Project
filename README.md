@@ -9,7 +9,11 @@
     ```cp .env.example .env```
 2. Запуск:
     ```docker compose up --build```
+3. Применить миграции
+    ```docker compose exec web python manage.py migrate```
+4. Создать суперпользователя (чтобы зайти в админку)
+    ```docker compose exec web python manage.py createsuperuser```
 
-3. Приложение: ```http://localhost:8000```
-   
-4. Админка: ```http://localhost:8000/admin```
+5. Приложение: ```http://localhost:8000```
+
+6. Админка: ```http://localhost:8000/admin```
