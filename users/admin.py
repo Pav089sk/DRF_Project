@@ -10,6 +10,7 @@ class PaymentAdmin(admin.ModelAdmin):
     search_fields = ('user__email',)
     readonly_fields = ('pay_date',)
 
+
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
     filter_horizontal = ('groups',)

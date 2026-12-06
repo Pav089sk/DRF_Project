@@ -1,5 +1,5 @@
 from django.urls import path, include
-from users.views import ProfileView, PaymentViewSet, RegisterView, UserListView
+from users.views import ProfileView, PaymentViewSet, RegisterView
 from rest_framework.routers import DefaultRouter
 
 
@@ -11,4 +11,3 @@ urlpatterns = [
     path('', include(router.urls)),
     path('register/', RegisterView.as_view(), name='register'),
 ]
-

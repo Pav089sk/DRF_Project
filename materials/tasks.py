@@ -4,7 +4,6 @@ from django.conf import settings
 from materials.models import Course, Subscription
 
 
-
 @shared_task
 def send_course_update_email(course_id):
     course = Course.objects.get(pk=course_id)
@@ -22,6 +21,3 @@ def send_course_update_email(course_id):
             recipient_list=list(emails),
             fail_silently=False,
         )
-
-
-

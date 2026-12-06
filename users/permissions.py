@@ -1,5 +1,6 @@
 from rest_framework import permissions
 
+
 class IsModerator(permissions.BasePermission):
     """
     Разрешение только для пользователей из группы модераторов.
@@ -9,6 +10,7 @@ class IsModerator(permissions.BasePermission):
         if not request.user.is_authenticated:
             return False
         return request.user.groups.filter(name='moderators').exists()
+
 
 class IsOwner(permissions.BasePermission):
     """

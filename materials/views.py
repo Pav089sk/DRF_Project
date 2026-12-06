@@ -1,5 +1,5 @@
 from materials.serializers import CourseSerializer, LessonSerializer
-from rest_framework import viewsets, generics, status
+from rest_framework import viewsets, generics
 from materials.models import Course, Lesson, Subscription
 from users.permissions import IsModerator, IsOwner
 from rest_framework.permissions import IsAuthenticated
@@ -19,7 +19,7 @@ class CourseViewSet(viewsets.ModelViewSet):
         if self.action == 'list':
             permission_classes = [IsAuthenticated]
 
-        elif self.action =='retrieve':
+        elif self.action == 'retrieve':
             permission_classes = [IsModerator | IsOwner]
 
         elif self.action == 'create':
@@ -29,7 +29,7 @@ class CourseViewSet(viewsets.ModelViewSet):
             permission_classes = [IsModerator | IsOwner]
 
         elif self.action == 'destroy':
-            permission_classes = [IsOwner & ~IsModerator ]
+            permission_classes = [IsOwner & ~IsModerator]
 
         return [permission() for permission in permission_classes]
 
@@ -56,6 +56,7 @@ class LessonCreateApiView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+
 
 class LessonListApiView(generics.ListAPIView):
     serializer_class = LessonSerializer
@@ -97,6 +98,7 @@ class LessonDestroyApiView(generics.DestroyAPIView):
 
 class SubscriptApiView(APIView):
     permission_classes = [IsAuthenticated]
+
     def post(self, *args, **kwargs):
         user = self.request.user
         course_id = self.request.data.get('course')

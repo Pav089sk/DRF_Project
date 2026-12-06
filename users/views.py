@@ -21,6 +21,7 @@ from drf_yasg import openapi
 
 User = get_user_model()
 
+
 class ProfileView(RetrieveUpdateDestroyAPIView):
     serializer_class = UserSerializer
     queryset = User.objects.all()
@@ -56,7 +57,6 @@ class PaymentViewSet(viewsets.ModelViewSet):
         ),
         responses={201: 'Ссылка на оплату', 400: 'Ошибка'},
     )
-
     def buy(self, request):
         course_id = request.data.get('course')
         course = get_object_or_404(Course, id=course_id)
@@ -86,4 +86,3 @@ class UserListView(ListAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
     permission_classes = [IsModerator]
-

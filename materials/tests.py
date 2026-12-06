@@ -45,7 +45,7 @@ class LessonTestCase(APITestCase):
 
     def test_create_lesson_by_owner(self):
         self.client.force_authenticate(user=self.owner)
-        data = {"name":"Урок 3", "description":"Третий тестовый урок", "course": self.course.id}
+        data = {"name": "Урок 3", "description": "Третий тестовый урок", "course": self.course.id}
         response = self.client.post('/api/materials/lesson/create/', data)
         self.assertEqual(response.status_code, 201)
         self.assertEqual(Lesson.objects.count(), 3)
@@ -80,9 +80,10 @@ class LessonTestCase(APITestCase):
     def test_subscription_toggle(self):
         self.client.force_authenticate(user=self.stranger)
         response_1 = self.client.post('/api/materials/subscriptions/', {"course": self.course.id})
-        self.assertEqual(Subscription.objects.filter(user=self.stranger, course=self.course).count(), 1)
+        self.assertEqual(response_1.status_code, 201)  # создана подписка
+        self.assertEqual(
+            Subscription.objects.filter(user=self.stranger, course=self.course).count(), 1
+        )
         response_2 = self.client.post('/api/materials/subscriptions/', {"course": self.course.id})
+        self.assertEqual(response_2.status_code, 201)
         self.assertEqual(Subscription.objects.count(), 0)
-
-
-
