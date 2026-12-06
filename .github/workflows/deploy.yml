@@ -15,7 +15,7 @@ jobs:
       - name: Install poetry
         run: |
           pipx install poetry
-          poetry install 
+          poetry install --with lint
       - run: poetry run flake8 .
   test:
     needs: lint
