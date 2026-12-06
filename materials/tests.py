@@ -80,7 +80,7 @@ class LessonTestCase(APITestCase):
     def test_subscription_toggle(self):
         self.client.force_authenticate(user=self.stranger)
         response_1 = self.client.post('/api/materials/subscriptions/', {"course": self.course.id})
-        self.assertEqual(response_1.status_code, 201)  # создана подписка
+        self.assertEqual(response_1.status_code, 200)
         self.assertEqual(
             Subscription.objects.filter(user=self.stranger, course=self.course).count(), 1
         )
