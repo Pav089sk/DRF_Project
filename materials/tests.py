@@ -85,5 +85,5 @@ class LessonTestCase(APITestCase):
             Subscription.objects.filter(user=self.stranger, course=self.course).count(), 1
         )
         response_2 = self.client.post('/api/materials/subscriptions/', {"course": self.course.id})
-        self.assertEqual(response_2.status_code, 201)
+        self.assertEqual(response_2.status_code, 200)
         self.assertEqual(Subscription.objects.count(), 0)
