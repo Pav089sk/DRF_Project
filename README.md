@@ -1,19 +1,29 @@
+
 # Django + Celery + Redis + PostgreSQL в Docker
 
-Проект Django с фоновыми задачами (Celery), кэшем/брокер-очередью (Redis) и базой данных (PostgreSQL), собранный в Docker Compose.
+Django-проект с фоновыми задачами (Celery), PostgreSQL и Redis в Docker Compose.
+CI/CD: GitHub Actions — при push в `main` запускаются тесты, после их успеха
+проект автоматически деплоится на сервер.
 
-## Как запустить
+## Локальный запуск
 
+- `cp .env.template .env` — создать и заполнить переменные окружения
+- `docker compose up --build` — запустить проект
+- `docker compose exec web python manage.py migrate` — миграции
+- `docker compose exec web python manage.py createsuperuser` — суперпользователь
+- Приложение: `http://localhost:8000`, админка: `http://localhost:8000/admin/`
 
-1. Создайте файл .env из шаблона:
-    ```cp .env.example .env```
-2. Запуск:
-    ```docker compose up --build```
-3. Применить миграции
-    ```docker compose exec web python manage.py migrate```
-4. Создать суперпользователя (чтобы зайти в админку)
-    ```docker compose exec web python manage.py createsuperuser```
+## Деплой на сервер
 
-5. Приложение: ```http://localhost:8000```
+- Сервер: Ubuntu-VM (Yandex Cloud), установлены Docker и Docker Compose
+- Открыты порты 80 (HTTP) и 22 (SSH), остальные закрыты
+- SSH-ключ для деплоя лежит в GitHub Secrets, публичный — в `authorized_keys` на сервере
+- Секреты в GitHub: `SSH_HOST`, `SSH_USER`, `SSH_KEY`, `SECRET_KEY`, `DB_PASSWORD`
+- Все приватные данные вынесены в secrets и `.env` — в репозитории их нет
+- Workflow (`.github/workflows/deploy.yml`): тесты → линт → билд → деплой по SSH (`git pull`, `docker compose up -d --build`)
+- Контейнеры с `restart: always` — авто-перезапуск после сбоя или ребута сервера
+- Приложение доступно по IP: `http://46.21.246.156/admin/`
 
-6. Админка: ```http://localhost:8000/admin```
+## Переменные окружения
+
+Полный список — в `.env.template`.
